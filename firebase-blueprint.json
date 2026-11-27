@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and cloud sync preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified user email address."
+        },
+        "autoSyncEnabled": {
+          "type": "boolean",
+          "description": "Whether automatic cloud backup is active."
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["bn", "en"],
+          "description": "Studio UI language preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "email", "autoSyncEnabled", "preferredLang", "createdAt", "updatedAt"]
+    },
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "Multi-track video editing project synced across devices.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique project identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Project title."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "16:9", "1:1", "4:5"],
+          "description": "Canvas aspect ratio."
+        },
+        "fps": {
+          "type": "number",
+          "description": "Timeline frame rate (24, 30, or 60)."
+        },
+        "autoSaveEnabled": {
+          "type": "boolean",
+          "description": "Auto-save cloud sync toggle."
+        },
+        "lastDevice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Device label that last synced this project."
+        },
+        "tracks": {
+          "type": "array",
+          "description": "Ordered timeline track definitions (bounded max 10)."
+        },
+        "clips": {
+          "type": "array",
+          "description": "Timeline clip metadata, filters, transitions, audio EQ, and captions (bounded max 60)."
+        },
+        "exportPreset": {
+          "type": "object",
+          "description": "Last configured offline export settings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last sync timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "title",
+        "aspectRatio",
+        "fps",
+        "autoSaveEnabled",
+        "lastDevice",
+        "tracks",
+        "clips",
+        "exportPreset",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/profile": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only private user profile and sync preferences."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/VideoProject"
+      },
+      "description": "User-owned multi-track video editing projects synced across devices."
+    }
+  }
+}

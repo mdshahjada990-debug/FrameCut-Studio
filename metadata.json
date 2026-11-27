@@ -1,0 +1,6 @@
+{
+  "name": "FrameCut Studio",
+  "description": "Edits-inspired AI multi-track video editing studio with offline rendering, pro transitions, color grading, audio mixing, social sharing, and cloud sync.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
